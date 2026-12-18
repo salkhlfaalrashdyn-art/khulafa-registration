@@ -4,366 +4,181 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مسجد الخلفاء الراشدين | حي سيدي مقداد - ببيلا</title>
-    <meta name="description" content="المنصة الرسمية لمسجد الخلفاء الراشدين في حي الصحابي الجليل سيدي مقداد بن الأسود الكندي - ببيلا، ريف دمشق.">
     <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        :root {
-            --bg-deep: #060b14;
-            --bg-surface: #0d1626;
-            --bg-card: #121e33;
-            --accent-cyan: #2dd4bf;
-            --accent-copper: #e07a5f;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-subtle: rgba(255, 255, 255, 0.08);
-        }
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Cairo', sans-serif;
-        }
+    <header>
+        <div class="brand" onclick="switchPage('home')">
+            <div class="brand-dot"></div>
+            <h1>مسجد الخلفاء الراشدين</h1>
+        </div>
+        <nav>
+            <button class="nav-btn active" onclick="switchPage('home', this)">الرئيسية</button>
+            <button class="nav-btn" onclick="switchPage('team', this)">إدارة المسجد</button>
+            <button class="nav-btn" onclick="switchPage('contact', this)">تواصل معنا</button>
+        </nav>
+    </header>
 
-        body {
-            background-color: var(--bg-deep);
-            color: var(--text-main);
-            line-height: 1.75;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            background-image: 
-                radial-gradient(circle at 12% 10%, rgba(45, 212, 191, 0.09), transparent 35%),
-                radial-gradient(circle at 88% 85%, rgba(224, 122, 95, 0.09), transparent 35%);
-        }
+    <main>
+        <!-- القسم 1: الرئيسية -->
+        <section id="home" class="page-section active">
+            <div class="hero-box">
+                <div class="location-pill">حي الصحابي الجليل سيدي مقداد بن الأسود الكندي — ببيلا، ريف دمشق</div>
+                <h2>أهلاً بكم في <span>مسجد الخلفاء الراشدين</span></h2>
+                <p>مسجد الخلفاء الراشدين في حي سيدي مقداد بن الأسود الكندي؛ منارة للعلم الشرعي، حلقات تحفيظ القرآن الكريم، وحملة رجال الفجر، نجمع بين أصالة الرسالة وروح الشباب لخدمة المصلين وأهالي الحي.</p>
+            </div>
 
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(6, 11, 20, 0.92);
-            backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border-subtle);
-            padding: 14px 6%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
+            <div class="prayer-strip">
+                <div class="prayer-header">
+                    <h3>مواقيت الصلاة اليوم</h3>
+                    <span id="hijri-date">توقيت دمشق وريفها (ببيلا)</span>
+                </div>
+                <div class="prayer-grid">
+                    <div class="prayer-card fajr-card"><div class="p-name">الفجر (رجال الفجر)</div><div class="p-time" id="fajr">--:--</div></div>
+                    <div class="prayer-card"><div class="p-name">الشروق</div><div class="p-time" id="sunrise">--:--</div></div>
+                    <div class="prayer-card"><div class="p-name">الظهر</div><div class="p-time" id="dhuhr">--:--</div></div>
+                    <div class="prayer-card"><div class="p-name">العصر</div><div class="p-time" id="asr">--:--</div></div>
+                    <div class="prayer-card"><div class="p-name">المغرب</div><div class="p-time" id="maghrib">--:--</div></div>
+                    <div class="prayer-card"><div class="p-name">العشاء</div><div class="p-time" id="isha">--:--</div></div>
+                </div>
+            </div>
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-        }
+            <div class="fb-feed-section">
+                <h3>أحدث الفيديوهات والتغطيات المرئية</h3>
+                <p>بث مباشر وتلقائي لأحدث دروس وفيديوهات وفعاليات مسجد الخلفاء الراشدين من صفحتنا الرسمية</p>
+                <div class="fb-wrapper">
+                    <iframe src="https://facebook.com" width="500" height="700" style="border:none;overflow:hidden;border-radius:16px;max-width:100%;" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                </div>
+            </div>
+        </section>
 
-        .brand-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--accent-cyan);
-            box-shadow: 0 0 12px var(--accent-cyan);
-        }
+        <!-- القسم 2: إدارة المسجد -->
+        <section id="team" class="page-section">
+            <div class="section-title">
+                <span>الهيكل الإداري والعلمي</span>
+                <h2>إدارة مسجد الخلفاء الراشدين</h2>
+                <p>نخبة من أهل العلم والتربية والشباب القائمين على خدمة المسجد والحلقات القرآنية</p>
+            </div>
 
-        .brand h1 {
-            font-size: 1.25rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, #ffffff, var(--accent-cyan));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterTeam('all', this)">جميع الكادر</button>
+                <button class="filter-btn" onclick="filterTeam('imam', this)">الإمامة والخطابة</button>
+                <button class="filter-btn" onclick="filterTeam('quran', this)">إشراف الحلقات وحملة الفجر</button>
+                <button class="filter-btn" onclick="filterTeam('tech', this)">الإدارة الإعلامية والتقنية</button>
+            </div>
 
-        nav {
-            display: flex;
-            gap: 8px;
-            background: var(--bg-surface);
-            padding: 6px;
-            border-radius: 14px;
-            border: 1px solid var(--border-subtle);
-        }
+            <div class="team-grid">
+                <div class="member-card featured" data-role="imam">
+                    <div class="member-img-wrap">
+                        <img src="images/abdulfattah.jpg" alt="فضيلة الأستاذ عبد الفتاح السايق">
+                        <span class="member-badge">الإمام والخطيب</span>
+                    </div>
+                    <div class="member-info">
+                        <h3>فضيلة أ. عبد الفتاح السايق</h3>
+                        <ul>
+                            <li>درس العلوم الشرعية في جامعة بلاد الشام بدمشق.</li>
+                            <li>يشغل منصب إمام وخطيب في مسجد الخلفاء الراشدين (حي الصحابي الجليل سيدي مقداد - ببيلا، ريف دمشق).</li>
+                            <li>يعمل مديراً في ابتدائية الإحسان للعلوم الشرعية والعربية.</li>
+                            <li>نائب مدير في معهد الإحسان للعلوم الشرعية، وله مشاركات في التعليم التأسيسي والأنشطة التربوية.</li>
+                        </ul>
+                    </div>
+                </div>
 
-        .nav-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            padding: 8px 18px;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
+                <div class="member-card" data-role="imam quran">
+                    <div class="member-img-wrap">
+                        <img src="images/mahmoud.jpg" alt="الأستاذ محمود عثمان">
+                        <span class="member-badge">مؤذن المسجد ونائب الإمام</span>
+                    </div>
+                    <div class="member-info">
+                        <h3>الأستاذ محمود عثمان</h3>
+                        <ul>
+                            <li>مؤذن الصلوات الخمس في مسجد الخلفاء الراشدين.</li>
+                            <li>نائب فضيلة الشيخ عبد الفتاح السايق في إمامة المصلين عند غيابه.</li>
+                            <li>المسؤول عن صلاة التهجد في المسجد.</li>
+                            <li>أستاذ لمادة القرآن الكريم في المسجد.</li>
+                        </ul>
+                    </div>
+                </div>
 
-        .nav-btn:hover {
-            color: var(--text-main);
-        }
+                <div class="member-card" data-role="quran">
+                    <div class="member-img-wrap">
+                        <img src="images/bashir.jpg" alt="الأستاذ بشير بدير">
+                        <span class="member-badge">مشرف الحلقات وحملة الفجر</span>
+                    </div>
+                    <div class="member-info">
+                        <h3>الأستاذ بشير بدير</h3>
+                        <ul>
+                            <li>يعمل كممرض.</li>
+                            <li>مشرف الحلقات القرآنية في مسجد الخلفاء الراشدين.</li>
+                            <li>مشرف حملة رجال الفجر في المسجد.</li>
+                            <li>منظم الحفلات والفعاليات التكريمية في المسجد.</li>
+                        </ul>
+                    </div>
+                </div>
 
-        .nav-btn.active {
-            background: linear-gradient(135deg, var(--accent-cyan), #14b8a6);
-            color: #042f2e;
-            box-shadow: 0 4px 15px rgba(45, 212, 191, 0.25);
-        }
+                <div class="member-card" data-role="quran">
+                    <div class="member-img-wrap">
+                        <img src="images/adnan.jpg" alt="الأستاذ عدنان عينية">
+                        <span class="member-badge">نائب المشرف وأستاذ القرآن</span>
+                    </div>
+                    <div class="member-info">
+                        <h3>الأستاذ عدنان عينية</h3>
+                        <ul>
+                            <li>خريج من معهد الإحسان للعلوم الشرعية والعربية.</li>
+                            <li>نائب مشرف الحلقات القرآنية وحملة رجال الفجر.</li>
+                            <li>أستاذ لمادة القرآن الكريم في المسجد.</li>
+                        </ul>
+                    </div>
+                </div>
 
-        main {
-            flex-grow: 1;
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 6%;
-        }
+                <div class="member-card" data-role="quran">
+                    <div class="member-img-wrap">
+                        <img src="images/alnan.jpg" alt="الأستاذ محمد النن">
+                        <span class="member-badge">نائب المشرف وأستاذ القرآن</span>
+                    </div>
+                    <div class="member-info">
+                        <h3>الأستاذ محمد النن</h3>
+                        <ul>
+                            <li>طالب علم شرعي.</li>
+                            <li>نائب مشرف الحلقات القرآنية وحملة رجال الفجر.</li>
+                            <li>أستاذ لمادة القرآن الكريم في المسجد.</li>
+                        </ul>
+                    </div>
+                </div>
 
-        .page-section {
-            display: none;
-            animation: fadeIn 0.4s ease-out;
-        }
+                <div class="member-card" data-role="quran">
+                    <div class="member-img-wrap">
+                        <img src="images/anas.jpg" alt="الأستاذ أنس جراقي">
+                        <span class="member-badge">نائب المشرف وأستاذ القرآن</span>
+                    </div>
+                    <div class="member-info">
+                        <h3>الأستاذ أنس جراقي</h3>
+                        <ul>
+                            <li>طالب علم شرعي.</li>
+                            <li>نائب مشرف الحلقات القرآنية وحملة رجال الفجر.</li>
+                            <li>أستاذ لمادة القرآن الكريم في المسجد.</li>
+                        </ul>
+                    </div>
+                </div>
 
-        .page-section.active {
-            display: block;
-        }
+                <div class="member-card" data-role="quran">
+                    <div class="member-img-wrap">
+                        <img src="images/idris.jpg" alt="الأستاذ محمد إدريس">
+                        <span class="member-badge">أستاذ القرآن الكريم</span>
+                    </div>
+                    <div class="member-info">
+                        <h3>الأستاذ محمد إدريس</h3>
+                        <ul>
+                            <li>أستاذ لمادة القرآن الكريم في المسجد.</li>
+                        </ul>
+                    </div>
+                </div>
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .hero-box {
-            text-align: center;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 26px;
-            padding: 50px 28px;
-            margin-bottom: 40px;
-        }
-
-        .location-pill {
-            display: inline-block;
-            padding: 6px 18px;
-            background: rgba(224, 122, 95, 0.14);
-            border: 1px solid rgba(224, 122, 95, 0.35);
-            color: #f4a28c;
-            border-radius: 999px;
-            font-size: 0.88rem;
-            font-weight: 700;
-            margin-bottom: 18px;
-        }
-
-        .hero-box h2 {
-            font-size: clamp(1.9rem, 4.5vw, 3rem);
-            font-weight: 900;
-            margin-bottom: 16px;
-            line-height: 1.3;
-        }
-
-        .hero-box h2 span {
-            color: var(--accent-cyan);
-        }
-
-        .hero-box p {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            max-width: 760px;
-            margin: 0 auto;
-        }
-
-        .prayer-strip {
-            margin-bottom: 50px;
-        }
-
-        .prayer-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .prayer-header h3 {
-            font-size: 1.3rem;
-            font-weight: 800;
-        }
-
-        .prayer-header span {
-            color: var(--accent-cyan);
-            font-size: 0.92rem;
-            font-weight: 700;
-        }
-
-        .prayer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-            gap: 14px;
-        }
-
-        .prayer-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 18px;
-            padding: 18px 12px;
-            text-align: center;
-        }
-
-        .prayer-card.fajr-card {
-            background: linear-gradient(180deg, rgba(45, 212, 191, 0.14), var(--bg-surface));
-            border-color: rgba(45, 212, 191, 0.4);
-        }
-
-        .prayer-card .p-name {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-
-        .prayer-card .p-time {
-            font-size: 1.35rem;
-            font-weight: 900;
-            direction: ltr;
-        }
-
-        .fb-feed-section {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 26px;
-            padding: 36px 24px;
-            text-align: center;
-        }
-
-        .fb-feed-section h3 {
-            font-size: 1.6rem;
-            font-weight: 900;
-            margin-bottom: 8px;
-        }
-
-        .fb-feed-section p {
-            color: var(--text-muted);
-            margin-bottom: 24px;
-            font-size: 0.98rem;
-        }
-
-        .fb-wrapper {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            overflow-x: auto;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 32px;
-        }
-
-        .section-title span {
-            color: var(--accent-copper);
-            font-weight: 800;
-            font-size: 0.9rem;
-        }
-
-        .section-title h2 {
-            font-size: 2rem;
-            font-weight: 900;
-            margin: 6px 0 10px;
-        }
-
-        .section-title p {
-            color: var(--text-muted);
-        }
-
-        .filter-bar {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 36px;
-        }
-
-        .filter-btn {
-            background: var(--bg-surface);
-            color: var(--text-muted);
-            border: 1px solid var(--border-subtle);
-            padding: 8px 20px;
-            border-radius: 999px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .filter-btn.active, .filter-btn:hover {
-            background: rgba(45, 212, 191, 0.14);
-            color: var(--accent-cyan);
-            border-color: var(--accent-cyan);
-        }
-
-        .team-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 26px;
-        }
-
-        .member-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 24px;
-            overflow: hidden;
-            transition: transform 0.3s ease, border-color 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .member-card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(45, 212, 191, 0.35);
-        }
-
-        .member-card.featured {
-            border-color: rgba(224, 122, 95, 0.45);
-        }
-
-        .member-img-wrap {
-            width: 100%;
-            height: 295px;
-            background: var(--bg-card);
-            position: relative;
-        }
-
-        .member-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top center;
-        }
-
-        .member-badge {
-            position: absolute;
-            bottom: 14px;
-            right: 14px;
-            background: rgba(6, 11, 20, 0.88);
-            backdrop-filter: blur(8px);
-            color: var(--accent-cyan);
-            border: 1px solid rgba(45, 212, 191, 0.35);
-            padding: 5px 14px;
-            border-radius: 10px;
-            font-size: 0.82rem;
-            font-weight: 800;
-        }
-
-        .member-card.featured .member-badge {
-            color: #f4a28c;
-            border-color: rgba(224, 122, 95, 0.45);
-        }
-
-        .member-info {
-            padding: 24px;
-            flex-grow: 1;
-        }
-
-        .member-info h3 {
-            font-size: 1.32rem;
-            font-weight: 900;
-            margin-bottom: 12px;
-        }
-
+                <div class="member-card" data-role="tech quran">
+                    <div class="member-img-wrap">
+                        <img src="images/khalaf.jpg" alt="محمد خلف">
+                        <span class="member-badge">الإدارة التقنية والإعلامية</span>
+                    </div>
+                    <div class="member-info">
