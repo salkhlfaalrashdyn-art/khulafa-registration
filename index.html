@@ -1,428 +1,343 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تسجيل طالب — حلقات مسجد الخلفاء الراشدين</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --green-dark: #0e2a1f;
-      --green-main: #184937;
-      --green-soft: #24634b;
-      --gold: #c69c43;
-      --bg-light: #faf7f0;
-      --bg-card: #ffffff;
-      --bg-foot: #f2ece0;
-      --text-main: #19221e;
-      --text-muted: #596761;
-      --border: #ddd4c3;
-      --danger: #b53838;
-      --success: #186847;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسجد الخلفاء الراشدين | حي سيدي مقداد - ببيلا</title>
+    <meta name="description" content="المنصة الرسمية لمسجد الخلفاء الراشدين في حي الصحابي الجليل سيدي مقداد بن الأسود الكندي - ببيلا، ريف دمشق. بإشراف فضيلة أ. عبد الفتاح السايق وكادر الحلقات القرآنية وحملة رجال الفجر.">
+    <meta name="keywords" content="مسجد الخلفاء الراشدين, سيدي مقداد, ببيلا, عبد الفتاح السايق, محمود عثمان, بشير بدير, محمد خلف, Mohammad Khalaf, عدنان عينية, محمد النن, أنس جراقي, محمد إدريس, حملة رجال الفجر">
+
+    <!-- أكواد تحسين الظهور في جوجل (Schema SEO) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Mosque",
+      "name": "مسجد الخلفاء الراشدين",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "ببيلا - حي سيدي مقداد بن الأسود الكندي",
+        "addressRegion": "ريف دمشق",
+        "addressCountry": "SY"
+      },
+      "employee": [
+        {"@type": "Person", "name": "عبد الفتاح السايق", "jobTitle": "الإمام والخطيب"},
+        {"@type": "Person", "name": "محمود عثمان", "jobTitle": "مؤذن المسجد ونائب الإمام"},
+        {"@type": "Person", "name": "بشير بدير", "jobTitle": "مشرف الحلقات القرآنية وحملة رجال الفجر"},
+        {"@type": "Person", "name": "محمد خلف", "alternateName": "Mohammad Khalaf", "jobTitle": "مطور المنصة والمسؤول الإعلامي والتقني"}
+      ]
     }
+    </script>
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #060b14;
+            --bg-surface: #0d1626;
+            --bg-card: #121e33;
+            --accent-cyan: #2dd4bf;
+            --accent-copper: #e07a5f;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+        }
 
-    body {
-      font-family: 'Cairo', sans-serif;
-      background: linear-gradient(180deg, #fcfaf5 0%, #f2ece0 100%);
-      color: var(--text-main);
-      padding: 20px 14px 44px;
-      line-height: 1.65;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
 
-    .page-wrap {
-      max-width: 720px;
-      margin: 0 auto;
-    }
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            line-height: 1.75;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 12% 10%, rgba(45, 212, 191, 0.09), transparent 35%),
+                radial-gradient(circle at 88% 85%, rgba(224, 122, 95, 0.09), transparent 35%);
+        }
 
-    .card {
-      background: var(--bg-card);
-      border-radius: 24px;
-      border: 1px solid rgba(198, 156, 67, 0.35);
-      box-shadow: 0 20px 50px rgba(14, 42, 31, 0.12);
-      overflow: hidden;
-    }
+        /* القائمة العلوية */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(6, 11, 20, 0.9);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 14px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
 
-    .top-bar {
-      height: 6px;
-      background: linear-gradient(90deg, var(--green-dark), var(--gold), var(--green-main));
-    }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
 
-    /* ترويسة العنوان بدون صورة */
-    .header {
-      text-align: center;
-      padding: 26px 22px 20px;
-      background: linear-gradient(180deg, #f6f1e6 0%, #ffffff 100%);
-      border-bottom: 1px dashed rgba(24, 73, 55, 0.18);
-    }
+        .brand-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 12px var(--accent-cyan);
+        }
 
-    .header h1 {
-      font-family: 'Amiri', serif;
-      font-size: 2rem;
-      color: var(--green-dark);
-      margin-bottom: 4px;
-    }
+        .brand h1 {
+            font-size: 1.25rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff, var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-    .header p {
-      color: var(--text-muted);
-      font-size: 0.93rem;
-    }
+        nav {
+            display: flex;
+            gap: 8px;
+            background: var(--bg-surface);
+            padding: 6px;
+            border-radius: 14px;
+            border: 1px solid var(--border-subtle);
+        }
 
-    /* النموذج */
-    .form-body {
-      padding: 26px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+        .nav-btn:hover {
+            color: var(--text-main);
+        }
 
-    .field label.q-title {
-      font-weight: 700;
-      font-size: 0.96rem;
-      color: var(--text-main);
-    }
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--accent-cyan), #14b8a6);
+            color: #042f2e;
+            box-shadow: 0 4px 15px rgba(45, 212, 191, 0.25);
+        }
 
-    .req { color: var(--danger); margin-left: 3px; }
+        /* نظام الصفحات المستقلة */
+        main {
+            flex-grow: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 6%;
+        }
 
-    .hint {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
+        .page-section {
+            display: none;
+            animation: fadeIn 0.45s ease-out;
+        }
 
-    .input-box {
-      width: 100%;
-      padding: 12px 15px;
-      border-radius: 13px;
-      border: 1.5px solid var(--border);
-      background: var(--bg-light);
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.95rem;
-      color: var(--text-main);
-      outline: none;
-    }
+        .page-section.active {
+            display: block;
+        }
 
-    .input-box:focus {
-      background: #ffffff;
-      border-color: var(--green-soft);
-      box-shadow: 0 0 0 3px rgba(36, 99, 75, 0.12);
-    }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
+        /* الواجهة الرئيسية */
+        .hero-box {
+            text-align: center;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 26px;
+            padding: 50px 28px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
 
-    @media (max-width: 600px) {
-      .row-2 { grid-template-columns: 1fr; }
-    }
+        .location-pill {
+            display: inline-block;
+            padding: 6px 18px;
+            background: rgba(224, 122, 95, 0.14);
+            border: 1px solid rgba(224, 122, 95, 0.35);
+            color: #f4a28c;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
 
-    .choices {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 10px;
-    }
+        .hero-box h2 {
+            font-size: clamp(1.9rem, 4.5vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
 
-    .choice input { display: none; }
+        .hero-box h2 span {
+            color: var(--accent-cyan);
+        }
 
-    .choice span {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      min-height: 46px;
-      padding: 10px 12px;
-      border-radius: 13px;
-      border: 1.5px solid var(--border);
-      background: var(--bg-light);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
+        .hero-box p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 760px;
+            margin: 0 auto;
+        }
 
-    .choice input:checked + span {
-      background: linear-gradient(135deg, var(--green-dark), var(--green-main));
-      color: #ffffff;
-      border-color: var(--green-dark);
-    }
+        /* مواقيت الصلاة */
+        .prayer-strip {
+            margin-bottom: 50px;
+        }
 
-    .photo-box {
-      border: 2px dashed #c7bca6;
-      border-radius: 15px;
-      padding: 18px;
-      text-align: center;
-      background: var(--bg-light);
-      cursor: pointer;
-    }
+        .prayer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
 
-    .photo-box input { display: none; }
+        .prayer-header h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
 
-    .photo-preview {
-      display: none;
-      margin-top: 10px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 12px;
-    }
+        .prayer-header span {
+            color: var(--accent-cyan);
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
 
-    .photo-preview.show { display: flex; }
+        .prayer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 14px;
+        }
 
-    .photo-preview img {
-      width: 54px;
-      height: 54px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid var(--gold);
-    }
+        .prayer-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 18px 12px;
+            text-align: center;
+        }
 
-    .submit-btn {
-      width: 100%;
-      padding: 15px;
-      border: none;
-      border-radius: 15px;
-      background: linear-gradient(135deg, var(--green-dark), var(--green-soft));
-      color: #ffffff;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.04rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 12px 24px rgba(14, 42, 31, 0.25);
-    }
+        .prayer-card.fajr-card {
+            background: linear-gradient(180deg, rgba(45, 212, 191, 0.14), var(--bg-surface));
+            border-color: rgba(45, 212, 191, 0.4);
+        }
 
-    .submit-btn:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-    }
+        .prayer-card .p-name {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
 
-    .msg-box {
-      display: none;
-      padding: 14px 16px;
-      border-radius: 13px;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
+        .prayer-card .p-time {
+            font-size: 1.35rem;
+            font-weight: 900;
+            direction: ltr;
+        }
 
-    .msg-box.ok { display: block; background: #e8f6ef; color: var(--success); }
-    .msg-box.err { display: block; background: #fdeeee; color: var(--danger); }
+        /* صندوق فيسبوك التلقائي */
+        .fb-feed-section {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 26px;
+            padding: 36px 24px;
+            text-align: center;
+        }
 
-    /* التذييل (Footer) */
-    .footer {
-      text-align: center;
-      padding: 18px 20px 22px;
-      background: var(--bg-foot);
-      border-top: 1px solid rgba(198, 156, 67, 0.3);
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--green-dark);
-    }
-  </style>
-</head>
-<body>
-  <div class="page-wrap">
-    <main class="card">
-      <div class="top-bar"></div>
+        .fb-feed-section h3 {
+            font-size: 1.6rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
 
-      <header class="header">
-        <h1>حلقات مسجد الخلفاء الراشدين</h1>
-        <p>استمارة تسجيل طالب جديد</p>
-      </header>
+        .fb-feed-section p {
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            font-size: 0.98rem;
+        }
 
-      <form id="regForm" class="form-body" novalidate>
-        <!-- 1 -->
-        <div class="field">
-          <label class="q-title" for="sName"><span class="req">*</span>1. اسم الطالب</label>
-          <span class="hint">يتضمن: اسم الطالب — اسم الأب — الكنية</span>
-          <input class="input-box" type="text" id="sName" placeholder="مثال: أحمد — محمد — الحلبي" required />
-        </div>
+        .fb-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 16px;
+        }
 
-        <div class="row-2">
-          <!-- 2 -->
-          <div class="field">
-            <label class="q-title" for="sGrade"><span class="req">*</span>2. صف الطالب</label>
-            <input class="input-box" type="text" id="sGrade" placeholder="مثال: الصف الأول" required />
-          </div>
+        /* قسم إدارة المسجد */
+        .section-title {
+            text-align: center;
+            margin-bottom: 32px;
+        }
 
-          <!-- 3 -->
-          <div class="field">
-            <label class="q-title" for="sBirth"><span class="req">*</span>3. مواليد الطالب</label>
-            <input class="input-box" type="text" id="sBirth" placeholder="مثال: 2026/2/15" required />
-          </div>
-        </div>
+        .section-title span {
+            color: var(--accent-copper);
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
 
-        <div class="row-2">
-          <!-- 4 -->
-          <div class="field">
-            <label class="q-title" for="sPhone1"><span class="req">*</span>4. رقم الأهل الأول وعليه واتساب</label>
-            <input class="input-box" type="tel" id="sPhone1" placeholder="مثال: 0912345678" required />
-          </div>
+        .section-title h2 {
+            font-size: 2rem;
+            font-weight: 900;
+            margin: 6px 0 10px;
+        }
 
-          <!-- 5 -->
-          <div class="field">
-            <label class="q-title" for="sPhone2">5. رقم الأهل الثاني وعليه واتساب</label>
-            <input class="input-box" type="tel" id="sPhone2" placeholder="مثال: 0912345678" />
-          </div>
-        </div>
+        .section-title p {
+            color: var(--text-muted);
+        }
 
-        <!-- 6 -->
-        <div class="field">
-          <label class="q-title" for="sParts"><span class="req">*</span>6. كم جزء يحفظ الطالب؟</label>
-          <input class="input-box" type="number" id="sParts" min="0" max="30" placeholder="مثال: 1" required />
-        </div>
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
 
-        <!-- 7 -->
-        <div class="field">
-          <label class="q-title"><span class="req">*</span>7. هل الطالب يملك شهادة من الأوقاف بالجزء المحفوظ؟</label>
-          <div class="choices">
-            <label class="choice"><input type="radio" name="awqaf" value="نعم" required /><span>نعم</span></label>
-            <label class="choice"><input type="radio" name="awqaf" value="لا" /><span>لا</span></label>
-          </div>
-        </div>
+        .filter-btn {
+            background: var(--bg-surface);
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+            padding: 8px 20px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
 
-        <!-- 8 -->
-        <div class="field">
-          <label class="q-title"><span class="req">*</span>8. هل الأب أو الأم على قيد الحياة؟</label>
-          <div class="choices">
-            <label class="choice"><input type="radio" name="parents" value="كلاهما على قيد الحياة" required /><span>كلاهما على قيد الحياة</span></label>
-            <label class="choice"><input type="radio" name="parents" value="الأب فقط" /><span>الأب فقط</span></label>
-            <label class="choice"><input type="radio" name="parents" value="الأم فقط" /><span>الأم فقط</span></label>
-            <label class="choice"><input type="radio" name="parents" value="كلاهما متوفى" /><span>كلاهما متوفى</span></label>
-          </div>
-        </div>
+        .filter-btn.active, .filter-btn:hover {
+            background: rgba(45, 212, 191, 0.14);
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+        }
 
-        <!-- 9 -->
-        <div class="field">
-          <label class="q-title"><span class="req">*</span>9. هل يجيد القراءة أم لا؟</label>
-          <div class="choices">
-            <label class="choice"><input type="radio" name="reading" value="يجيد القراءة" required /><span>يجيد القراءة</span></label>
-            <label class="choice"><input type="radio" name="reading" value="لا يجيد القراءة" /><span>لا يجيد القراءة</span></label>
-          </div>
-        </div>
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 26px;
+        }
 
-        <!-- 10 -->
-        <div class="field">
-          <label class="q-title"><span class="req">*</span>10. الرجاء رفع صورة للطالب</label>
-          <div class="photo-box" id="photoBox">
-            <input type="file" id="photoFile" accept="image/*" />
-            <div style="font-weight:700; color:var(--green-dark);">اضغط هنا لاختيار صورة الطالب</div>
-            <div class="hint">صورة واضحة (JPG / PNG)</div>
-          </div>
-          <div class="photo-preview" id="photoPreview">
-            <div style="display:flex; align-items:center; gap:10px;">
-              <img id="thumbImg" src="" alt="صورة الطالب" />
-              <span id="fileLabel" style="font-size:0.88rem; font-weight:700;"></span>
-            </div>
-            <button type="button" id="clearPhoto" style="border:none; background:#fdeeee; color:#b53838; padding:6px 10px; border-radius:8px; font-family:Cairo; font-weight:700; cursor:pointer;">حذف</button>
-          </div>
-        </div>
-
-        <div id="msgBox" class="msg-box"></div>
-        <button type="submit" class="submit-btn" id="submitBtn">إرسال النموذج</button>
-      </form>
-
-      <footer class="footer">
-        تم التطوير بواسطة إدارة مسجد الخلفاء الراشدين
-      </footer>
-    </main>
-  </div>
-
-  <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxpKwMOMNnhtgWns-qUS7rnX6rceI9dfy69t8hHzM6nj9bWU2hcL4jhnxvZvrUi_Umq/exec";
-    const chatId = new URLSearchParams(window.location.search).get("chat_id") || "";
-
-    let imgBase64 = "", imgType = "", imgName = "";
-    const photoBox = document.getElementById("photoBox");
-    const photoFile = document.getElementById("photoFile");
-    const photoPreview = document.getElementById("photoPreview");
-    const thumbImg = document.getElementById("thumbImg");
-    const fileLabel = document.getElementById("fileLabel");
-    const clearPhoto = document.getElementById("clearPhoto");
-    const msgBox = document.getElementById("msgBox");
-    const submitBtn = document.getElementById("submitBtn");
-
-    photoBox.addEventListener("click", () => photoFile.click());
-
-    photoFile.addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        imgBase64 = ev.target.result.split(",")[1];
-        imgType = file.type;
-        imgName = file.name;
-        thumbImg.src = ev.target.result;
-        fileLabel.textContent = file.name;
-        photoPreview.classList.add("show");
-      };
-      reader.readAsDataURL(file);
-    });
-
-    clearPhoto.addEventListener("click", () => {
-      imgBase64 = ""; imgType = ""; imgName = ""; photoFile.value = "";
-      photoPreview.classList.remove("show");
-    });
-
-    document.getElementById("regForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      msgBox.className = "msg-box";
-
-      const data = {
-        chat_id: chatId,
-        studentName: document.getElementById("sName").value.trim(),
-        studentGrade: document.getElementById("sGrade").value.trim(),
-        birthDate: document.getElementById("sBirth").value.trim(),
-        phone1: document.getElementById("sPhone1").value.trim(),
-        phone2: document.getElementById("sPhone2").value.trim(),
-        memorizedParts: document.getElementById("sParts").value.trim(),
-        awqafCertificate: document.querySelector('input[name="awqaf"]:checked')?.value || "",
-        parentsAlive: document.querySelector('input[name="parents"]:checked')?.value || "",
-        canRead: document.querySelector('input[name="reading"]:checked')?.value || "",
-        photoBase64: imgBase64,
-        photoMimeType: imgType,
-        photoFileName: imgName
-      };
-
-      if (!data.studentName || !data.studentGrade || !data.birthDate || !data.phone1 || data.memorizedParts === "" || !data.awqafCertificate || !data.parentsAlive || !data.canRead || !imgBase64) {
-        msgBox.textContent = "يرجى تعبئة جميع الحقول المطلوبة ورفع صورة الطالب.";
-        msgBox.className = "msg-box err";
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "جاري إرسال النموذج...";
-
-      try {
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          body: JSON.stringify(data)
-        });
-
-        msgBox.textContent = "تم وضع ابنكم في قائمة الانتظار، سنرسل لكم إذا تم قبول ابنكم، جزاكم الله خيراً.";
-        msgBox.className = "msg-box ok";
-        e.target.reset();
-        clearPhoto.click();
-      } catch (err) {
-        msgBox.textContent = "حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.";
-        msgBox.className = "msg-box err";
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "إرسال النموذج";
-      }
-    });
-  </script>
-</body>
-</html>
+        .member-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            overflow: hidden;
